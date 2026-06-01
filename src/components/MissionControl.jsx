@@ -5,19 +5,18 @@ import SectionWrapper from './SectionWrapper.jsx';
 import MetricCard from './MetricCard.jsx';
 
 const baseLogs = [
-  '[09:41:02] detected stale dashboard cluster',
-  '[09:41:05] tracing upstream lineage',
-  '[09:41:09] found failed transformation dependency',
-  '[09:41:12] applying governance pattern',
-  '[09:41:18] trust score improved +18%',
+  '[09:41] stale dashboard cluster',
+  '[09:42] upstream lineage traced',
+  '[09:43] failed transform found',
+  '[09:44] governance pattern applied',
+  '[09:45] trust score +18%',
 ];
 
 const resolvedLogs = [
-  '[09:42:01] resolve signal accepted',
-  '[09:42:04] stale cluster archived to cleanup queue',
-  '[09:42:08] lineage path restored',
-  '[09:42:13] freshness monitor armed',
-  '[09:42:19] executive view marked trusted',
+  '[09:46] cleanup queued',
+  '[09:47] lineage restored',
+  '[09:48] freshness armed',
+  '[09:49] executive view trusted',
 ];
 
 export default function MissionControl() {
@@ -32,7 +31,7 @@ export default function MissionControl() {
         label: 'Data Health',
         value: resolved ? 98 : 94,
         suffix: '%',
-        trend: resolved ? '+4 after signal repair' : 'trusted systems rising',
+        trend: resolved ? '+4 repaired' : 'rising',
         tone: 'green',
       },
       {
@@ -40,33 +39,33 @@ export default function MissionControl() {
         value: resolved ? 99.9 : 99.7,
         suffix: '%',
         decimals: 1,
-        trend: 'silent failures monitored',
+        trend: 'monitored',
         tone: 'cyan',
       },
       {
         label: 'Stale Assets Found',
         value: resolved ? 184 : 317,
-        trend: resolved ? '133 queued or resolved' : 'cleanup queue forming',
+        trend: resolved ? '133 cleared' : 'queue forming',
         tone: resolved ? 'yellow' : 'rose',
       },
       {
         label: 'Manual Hours Reduced',
         value: resolved ? 49 : 42,
         suffix: ' hrs/wk',
-        trend: 'automation candidates active',
+        trend: 'automation',
         tone: 'yellow',
       },
       {
         label: 'Governance Coverage',
         value: resolved ? 87 : 81,
         suffix: '%',
-        trend: 'owners and definitions linked',
+        trend: 'owners linked',
         tone: 'green',
       },
       {
         label: 'AI Agent Tasks',
         value: resolved ? 1460 : 1284,
-        trend: 'review loops with audit trails',
+        trend: 'review loops',
         tone: 'cyan',
       },
     ],
@@ -78,9 +77,9 @@ export default function MissionControl() {
   return (
     <SectionWrapper
       id="mission-control"
-      eyebrow="04 / Mission Control"
-      title="Mission Control for modern data teams."
-      copy="Argo gives teams a clearer view of the systems behind their decisions: what is running, what is trusted, what is stale, what changed, and where to act next."
+      eyebrow="03 / Control"
+      title="Signals, not noise."
+      copy="Health, freshness, lineage, ownership."
       className="border-y border-cyan-200/8"
     >
       <motion.div
@@ -94,8 +93,8 @@ export default function MissionControl() {
         <div className="scan-sweep" />
         <div className="relative z-10 flex flex-col gap-4 border-b border-cyan-200/10 pb-5 lg:flex-row lg:items-center lg:justify-between">
           <div>
-            <p className="font-mono text-xs uppercase tracking-[0.24em] text-argo-yellow">live command surface</p>
-            <h3 className="mt-2 font-display text-3xl font-bold text-white">System trust telemetry</h3>
+            <p className="font-mono text-xs uppercase tracking-[0.24em] text-argo-yellow">live surface</p>
+            <h3 className="mt-2 font-display text-3xl font-bold text-argo-white">Trust telemetry</h3>
           </div>
           <button
             type="button"
@@ -107,7 +106,7 @@ export default function MissionControl() {
             }`}
           >
             {resolved ? <CheckCircle2 className="h-5 w-5" aria-hidden="true" /> : <RotateCw className="h-5 w-5" aria-hidden="true" />}
-            {resolved ? 'Signal Resolved' : 'Resolve Signal'}
+            {resolved ? 'Resolved' : 'Resolve'}
           </button>
         </div>
 
@@ -119,9 +118,9 @@ export default function MissionControl() {
           </div>
 
           <div className="grid gap-4">
-            <div className="rounded-sm border border-cyan-200/12 bg-[#04152f]/82 p-5">
+            <div className="rounded-sm border border-cyan-200/24 bg-white/68 p-5">
               <div className="mb-4 flex items-center justify-between gap-4">
-                <p className="font-mono text-xs uppercase tracking-[0.22em] text-argo-muted">freshness monitor</p>
+              <p className="font-mono text-xs uppercase tracking-[0.22em] text-argo-muted">freshness</p>
                 <span className="flex items-center gap-2 text-sm font-semibold text-argo-green">
                   <span className="h-2.5 w-2.5 rounded-full bg-argo-green shadow-[0_0_16px_rgba(112,242,182,0.9)]" />
                   Live
@@ -144,7 +143,7 @@ export default function MissionControl() {
               </div>
             </div>
 
-            <div className="relative min-h-[250px] overflow-hidden rounded-sm border border-cyan-200/12 bg-[#04152f]/82 p-5">
+            <div className="relative min-h-[250px] overflow-hidden rounded-sm border border-cyan-200/24 bg-white/68 p-5">
               <div className="mb-4 flex items-center gap-2">
                 <Radio className="h-4 w-4 text-argo-yellow" aria-hidden="true" />
                 <p className="font-mono text-xs uppercase tracking-[0.22em] text-argo-muted">lineage coverage</p>
@@ -164,7 +163,7 @@ export default function MissionControl() {
                     y1={y1}
                     x2={x2}
                     y2={y2}
-                    stroke={resolved || index !== 2 ? 'rgba(131,212,224,0.48)' : 'rgba(255,107,154,0.62)'}
+                    stroke={resolved || index !== 2 ? 'rgba(63,145,160,0.48)' : 'rgba(199,92,117,0.62)'}
                     strokeWidth="2"
                     strokeLinecap="round"
                     strokeDasharray={resolved ? '0' : index === 2 ? '6 8' : '0'}
@@ -182,9 +181,9 @@ export default function MissionControl() {
                   [360, 86, 'AI Ops'],
                 ].map(([x, y, label]) => (
                   <g key={label}>
-                    <circle cx={x} cy={y} r="19" fill={label === 'Stale' ? 'rgba(255,107,154,0.22)' : 'rgba(131,212,224,0.16)'} stroke={label === 'Stale' ? '#FF6B9A' : '#83D4E0'} />
-                    <circle cx={x} cy={y} r="4" fill={label === 'Stale' ? '#FF6B9A' : '#F3EA2A'} />
-                    <text x={x} y={y + 37} textAnchor="middle" fill="#DDEBEE" fontSize="11" fontFamily="IBM Plex Mono">
+                    <circle cx={x} cy={y} r="19" fill={label === 'Stale' ? 'rgba(199,92,117,0.18)' : 'rgba(63,145,160,0.16)'} stroke={label === 'Stale' ? '#C75C75' : '#3F91A0'} />
+                    <circle cx={x} cy={y} r="4" fill={label === 'Stale' ? '#C75C75' : '#B98D16'} />
+                    <text x={x} y={y + 37} textAnchor="middle" fill="#102A43" fontSize="11" fontFamily="IBM Plex Mono">
                       {label}
                     </text>
                   </g>
@@ -195,7 +194,7 @@ export default function MissionControl() {
         </div>
 
         <div className="relative z-10 mt-4 grid gap-4 lg:grid-cols-[0.8fr_1.2fr]">
-          <div className="rounded-sm border border-cyan-200/12 bg-[#04152f]/82 p-5">
+          <div className="rounded-sm border border-cyan-200/24 bg-white/68 p-5">
             <div className="mb-5 flex items-center gap-2">
               <ShieldCheck className="h-4 w-4 text-argo-green" aria-hidden="true" />
               <p className="font-mono text-xs uppercase tracking-[0.22em] text-argo-muted">open alerts</p>
@@ -206,7 +205,7 @@ export default function MissionControl() {
               ['Cost anomaly', 'watching'],
             ].map(([label, state]) => (
               <div key={label} className="mb-3 flex items-center justify-between border border-white/8 bg-white/[0.03] px-3 py-3 last:mb-0">
-                <span className="text-sm text-slate-200">{label}</span>
+                <span className="text-sm text-argo-muted">{label}</span>
                 <span
                   className={`font-mono text-[10px] uppercase tracking-[0.18em] ${
                     state === 'active' ? 'text-argo-rose' : state === 'closed' ? 'text-argo-green' : 'text-argo-yellow'
@@ -218,11 +217,11 @@ export default function MissionControl() {
             ))}
           </div>
 
-          <div className="rounded-sm border border-cyan-200/12 bg-[#031126]/88 p-5 font-mono text-xs leading-6 text-cyan-50/88">
+          <div className="rounded-sm border border-cyan-200/24 bg-white/72 p-5 font-mono text-xs leading-6 text-argo-muted">
             <div className="mb-4 flex items-center justify-between gap-4 border-b border-cyan-200/10 pb-3">
               <span className="flex items-center gap-2 uppercase tracking-[0.22em] text-argo-muted">
                 <Cpu className="h-4 w-4 text-argo-cyan" aria-hidden="true" />
-                terminal log
+                log
               </span>
               <span className="text-argo-yellow">streaming</span>
             </div>

@@ -70,7 +70,7 @@ export default function MetricCard({
       initial={{ opacity: 0, y: 18 }}
       animate={active ? { opacity: 1, y: 0 } : {}}
       transition={{ delay, duration: 0.45 }}
-      className="relative overflow-hidden rounded-sm border border-cyan-200/12 bg-[#061831]/82 p-4"
+      className="relative overflow-hidden rounded-sm border border-cyan-200/24 bg-white/72 p-4"
     >
       <div className={`absolute inset-x-0 top-0 h-px bg-gradient-to-r ${gradient}`} />
       <p className="font-mono text-[10px] font-semibold uppercase tracking-[0.2em] text-argo-muted">{label}</p>
@@ -79,7 +79,7 @@ export default function MetricCard({
         {display}
         {suffix}
       </p>
-      {trend && <p className="mt-2 text-sm text-slate-300">{trend}</p>}
+      {trend && <p className="mt-2 text-sm text-argo-muted">{trend}</p>}
       <div className="mt-4 flex h-8 items-end gap-1.5" aria-hidden="true">
         {[0.36, 0.58, 0.42, 0.78, 0.62, 0.9, 0.72].map((height, index) => (
           <span

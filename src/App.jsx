@@ -2,13 +2,9 @@ import { useEffect } from 'react';
 import PremiumAtmosphere from './components/PremiumAtmosphere.jsx';
 import Navbar from './components/Navbar.jsx';
 import Hero from './components/Hero.jsx';
-import SignalBrief from './components/SignalBrief.jsx';
-import ChaosMap from './components/ChaosMap.jsx';
 import EnginePipeline from './components/EnginePipeline.jsx';
 import Spellbook from './components/Spellbook.jsx';
 import MissionControl from './components/MissionControl.jsx';
-import CaseMissions from './components/CaseMissions.jsx';
-import Philosophy from './components/Philosophy.jsx';
 import FinalCTA from './components/FinalCTA.jsx';
 import Footer from './components/Footer.jsx';
 
@@ -19,6 +15,9 @@ export default function App() {
     }
 
     let timeoutId;
+    let snapTimeoutId;
+    let snapReleaseId;
+    let snapping = false;
 
     const scrollToHash = (behavior = 'auto') => {
       const targetId = window.location.hash.replace('#', '');
@@ -27,8 +26,7 @@ export default function App() {
       const target = document.getElementById(decodeURIComponent(targetId));
       if (!target) return false;
 
-      const offset = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 132;
-      const top = Math.max(target.getBoundingClientRect().top + window.scrollY - offset, 0);
+      const top = Math.max(target.getBoundingClientRect().top + window.scrollY, 0);
 
       if (behavior === 'smooth') {
         window.scrollTo({ top, left: 0, behavior: 'smooth' });
@@ -58,26 +56,61 @@ export default function App() {
       window.setTimeout(() => scrollToHash('smooth'), 0);
     };
 
+    const snapToSection = () => {
+      if (snapping || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      if (!window.matchMedia('(min-width: 768px)').matches) return;
+
+      const sections = Array.from(document.querySelectorAll('main > section[id]'));
+      if (!sections.length) return;
+
+      const currentY = window.scrollY;
+      const nearest = sections
+        .map((section) => ({
+          section,
+          top: Math.max(section.getBoundingClientRect().top + currentY, 0),
+        }))
+        .reduce((best, item) => {
+          const bestDistance = Math.abs(best.top - currentY);
+          const itemDistance = Math.abs(item.top - currentY);
+          return itemDistance < bestDistance ? item : best;
+        });
+
+      if (Math.abs(nearest.top - currentY) > window.innerHeight * 0.55) return;
+
+      snapping = true;
+      window.scrollTo({ top: nearest.top, left: 0, behavior: 'smooth' });
+      window.clearTimeout(snapReleaseId);
+      snapReleaseId = window.setTimeout(() => {
+        snapping = false;
+      }, 520);
+    };
+
+    const onScroll = () => {
+      if (snapping) return;
+      window.clearTimeout(snapTimeoutId);
+      snapTimeoutId = window.setTimeout(snapToSection, 140);
+    };
+
     window.addEventListener('hashchange', onHashChange);
+    window.addEventListener('scroll', onScroll, { passive: true });
     return () => {
       window.clearTimeout(timeoutId);
+      window.clearTimeout(snapTimeoutId);
+      window.clearTimeout(snapReleaseId);
       window.removeEventListener('hashchange', onHashChange);
+      window.removeEventListener('scroll', onScroll);
     };
   }, []);
 
   return (
-    <div className="min-h-screen overflow-x-hidden bg-argo-deep text-argo-white">
+    <div className="daylight min-h-screen overflow-x-hidden bg-argo-deep text-argo-white">
       <PremiumAtmosphere />
       <Navbar />
       <main>
         <Hero />
-        <SignalBrief />
-        <ChaosMap />
-        <EnginePipeline />
         <Spellbook />
+        <EnginePipeline />
         <MissionControl />
-        <CaseMissions />
-        <Philosophy />
         <FinalCTA />
       </main>
       <Footer />

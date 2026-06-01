@@ -75,7 +75,7 @@ export default function TerminalPanel({
         </div>
         <p className="font-mono text-[10px] font-semibold uppercase tracking-[0.24em] text-argo-muted">{title}</p>
       </div>
-      <div className="min-h-[246px] px-4 py-4 font-mono text-xs leading-6 text-cyan-50/88 sm:text-sm">
+      <div className="min-h-[246px] px-4 py-4 font-mono text-xs leading-6 text-argo-muted sm:text-sm">
         {visibleLines.map((line, index) => {
           const isLastTyping =
             !reducedMotion && index === visibleLines.findLastIndex((entry) => entry.length > 0);

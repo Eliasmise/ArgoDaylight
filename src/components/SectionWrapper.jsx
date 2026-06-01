@@ -18,7 +18,7 @@ export default function SectionWrapper({
   const visible = reducedMotion || isInView;
 
   return (
-    <section id={id} ref={ref} className={`section-shell scroll-mt-28 px-5 py-24 sm:px-8 lg:px-10 ${className}`}>
+    <section id={id} ref={ref} className={`section-shell scroll-mt-28 px-5 py-24 sm:min-h-screen sm:px-8 lg:px-10 ${className}`}>
       <div className={`mx-auto max-w-7xl ${contentClassName}`}>
         {(eyebrow || title || copy) && (
           <motion.div
@@ -33,7 +33,7 @@ export default function SectionWrapper({
               </p>
             )}
             {title && (
-              <h2 className="font-display text-4xl font-bold leading-tight text-white sm:text-5xl lg:text-6xl">
+              <h2 className="font-display text-4xl font-bold leading-tight text-argo-white sm:text-5xl lg:text-6xl">
                 {title}
               </h2>
             )}

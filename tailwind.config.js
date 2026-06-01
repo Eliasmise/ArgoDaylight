@@ -5,15 +5,15 @@ export default {
     extend: {
       colors: {
         argo: {
-          navy: '#071B3A',
-          deep: '#020817',
-          teal: '#43858C',
-          cyan: '#83D4E0',
-          yellow: '#F3EA2A',
-          white: '#F8FAFC',
-          muted: '#9CB6C1',
-          green: '#70F2B6',
-          rose: '#FF6B9A',
+          navy: '#DCEEF7',
+          deep: '#F7FBFF',
+          teal: '#4A9EAA',
+          cyan: '#3F91A0',
+          yellow: '#B98D16',
+          white: '#102A43',
+          muted: '#557086',
+          green: '#2F9B72',
+          rose: '#C75C75',
         },
       },
       fontFamily: {

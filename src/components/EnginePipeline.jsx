@@ -6,32 +6,32 @@ const stages = [
   {
     title: 'Sources',
     icon: FileInput,
-    copy: 'APIs, SaaS tools, files, warehouses, operational systems.',
+    copy: 'APIs, SaaS, files, warehouses.',
   },
   {
     title: 'Ingestion',
     icon: Database,
-    copy: 'Reliable movement of data into the right environment.',
+    copy: 'Clean movement. Known timing.',
   },
   {
     title: 'Engineering',
     icon: GitBranch,
-    copy: 'Clean models, transformations, testing, and scalable architecture.',
+    copy: 'Models, tests, transformations.',
   },
   {
     title: 'Governance',
     icon: ShieldCheck,
-    copy: 'Definitions, lineage, quality checks, ownership, and trust.',
+    copy: 'Definitions, lineage, ownership.',
   },
   {
     title: 'Dashboards',
     icon: Workflow,
-    copy: 'Decision-ready reporting that people can actually use.',
+    copy: 'Reporting people trust.',
   },
   {
     title: 'AI Workflows',
     icon: Bot,
-    copy: 'Automation, assistants, evaluation systems, and intelligent operations.',
+    copy: 'Assistants, evals, review loops.',
   },
 ];
 
@@ -42,10 +42,10 @@ export default function EnginePipeline() {
     <SectionWrapper
       id="engine"
       eyebrow="02 / Engine"
-      title="From ingestion to intelligence."
-      copy="Argo works across the full data lifecycle: ingestion, engineering, governance, visualization, automation, and AI enablement. We do not just build reports. We build the systems behind better decisions."
+      title="Ingestion to intelligence."
+      copy="The operating path, end to end."
     >
-      <div className="relative mt-16 overflow-hidden rounded-sm border border-cyan-200/10 bg-[#05142b]/72 p-5 shadow-signal sm:p-8">
+      <div className="relative mt-16 overflow-hidden rounded-sm border border-cyan-200/30 bg-white/64 p-5 shadow-signal sm:p-8">
         <div className="absolute left-0 right-0 top-1/2 hidden h-px -translate-y-1/2 bg-gradient-to-r from-transparent via-argo-cyan/42 to-transparent lg:block" />
         <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-1/2 hidden h-16 -translate-y-1/2 lg:block">
           {[0, 1, 2, 3, 4, 5].map((item) => (
@@ -71,7 +71,7 @@ export default function EnginePipeline() {
                 viewport={{ once: true, margin: '-120px' }}
                 transition={{ delay: index * 0.1, duration: 0.58, ease: [0.22, 1, 0.36, 1] }}
                 whileHover={reducedMotion ? undefined : { y: -7 }}
-                className="engine-stage relative z-10 min-h-[220px] overflow-hidden rounded-sm border border-cyan-200/14 bg-[#061a36]/88 p-5"
+                className="engine-stage relative z-10 min-h-[220px] overflow-hidden rounded-sm border border-cyan-200/28 bg-white/78 p-5"
               >
                 <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-argo-yellow/70 to-transparent" />
                 <div
@@ -83,7 +83,7 @@ export default function EnginePipeline() {
                 <p className="mb-3 font-mono text-[10px] font-semibold uppercase tracking-[0.22em] text-argo-yellow">
                   Stage {String(index + 1).padStart(2, '0')}
                 </p>
-                <h3 className="font-display text-2xl font-bold text-white">{stage.title}</h3>
+                <h3 className="font-display text-2xl font-bold text-argo-white">{stage.title}</h3>
                 <p className="mt-3 text-sm leading-6 text-argo-muted">{stage.copy}</p>
                 <div className="absolute bottom-4 left-5 right-5 h-1 overflow-hidden rounded-full bg-white/8">
                   <motion.div

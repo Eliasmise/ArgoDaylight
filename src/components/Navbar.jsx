@@ -2,11 +2,10 @@ import { useEffect, useState } from 'react';
 import { motion } from 'framer-motion';
 
 const navItems = [
-  { label: 'Signal', href: '#signal' },
+  { label: 'Home', href: '#signal' },
+  { label: 'Services', href: '#services' },
   { label: 'Engine', href: '#engine' },
-  { label: 'Spellbook', href: '#spellbook' },
-  { label: 'Mission Control', href: '#mission-control' },
-  { label: 'Missions', href: '#missions' },
+  { label: 'Control', href: '#mission-control' },
   { label: 'Contact', href: '#contact' },
 ];
 
@@ -40,7 +39,7 @@ export default function Navbar() {
       className="fixed left-0 right-0 top-0 z-50 px-4 pt-4 sm:px-6"
     >
       <nav
-        className="mx-auto flex max-w-7xl items-center justify-between gap-4 rounded-sm border border-cyan-200/12 bg-[#031126]/78 px-4 py-3 shadow-2xl shadow-black/24 backdrop-blur-xl"
+        className="mx-auto flex max-w-7xl items-center justify-between gap-4 rounded-sm border border-cyan-200/30 bg-white/76 px-4 py-3 shadow-xl shadow-sky-900/8 backdrop-blur-xl"
         aria-label="Primary navigation"
       >
         <a href="#signal" className="group flex items-center gap-3">
@@ -49,11 +48,11 @@ export default function Navbar() {
             <span className="absolute bottom-[7px] left-[10px] right-[10px] h-0.5 bg-argo-cyan" />
           </span>
           <span>
-            <span className="block font-display text-sm font-bold uppercase tracking-[0.18em] text-white">
+            <span className="block font-display text-sm font-bold uppercase tracking-[0.18em] text-argo-white">
               Argo Analytics
             </span>
             <span className="hidden font-mono text-[10px] uppercase tracking-[0.24em] text-argo-muted sm:block">
-              Constellation Engine
+              Daylight data systems
             </span>
           </span>
         </a>
@@ -67,7 +66,7 @@ export default function Navbar() {
                 key={item.href}
                 href={item.href}
                 className={`relative rounded-sm px-3 py-2 text-sm font-semibold transition-colors ${
-                  selected ? 'text-argo-yellow' : 'text-argo-muted hover:text-white'
+                  selected ? 'text-argo-yellow' : 'text-argo-muted hover:text-argo-white'
                 }`}
               >
                 {item.label}
@@ -83,10 +82,10 @@ export default function Navbar() {
         </div>
 
         <a
-          href="#engine"
+          href="#contact"
           className="yellow-button inline-flex shrink-0 items-center justify-center rounded-sm px-4 py-2.5 text-sm font-extrabold"
         >
-          Enter the Engine
+          Start
         </a>
       </nav>
     </motion.header>

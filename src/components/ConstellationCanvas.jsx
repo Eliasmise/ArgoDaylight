@@ -2,22 +2,22 @@ import { useEffect, useRef } from 'react';
 
 const VARIANTS = {
   hero: {
-    node: '#83D4E0',
-    line: '#83D4E0',
-    accent: '#F3EA2A',
-    secondary: '#70F2B6',
+    node: '#4A9EAA',
+    line: '#5BAFBC',
+    accent: '#C59B22',
+    secondary: '#67BFA3',
   },
   chaos: {
-    node: '#9CB6C1',
-    line: '#FF6B9A',
-    accent: '#F3EA2A',
-    secondary: '#83D4E0',
+    node: '#557086',
+    line: '#C75C75',
+    accent: '#C59B22',
+    secondary: '#4A9EAA',
   },
   final: {
-    node: '#F8FAFC',
-    line: '#83D4E0',
-    accent: '#F3EA2A',
-    secondary: '#70F2B6',
+    node: '#2B506D',
+    line: '#5BAFBC',
+    accent: '#C59B22',
+    secondary: '#67BFA3',
   },
 };
 
